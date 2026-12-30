@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" role="img" aria-label="Huy Tran HT logo — Space Mono typography with database, AI chatbot bubble, and golden square brackets">
+  <!-- Deep charcoal emblem with subtle gold hairline rim -->
+  <rect width="256" height="256" rx="42" fill="#14181F" />
+  <rect x="2" y="2" width="252" height="252" rx="40" fill="none" stroke="#F2B705" stroke-opacity="0.16" stroke-width="2" />
+
+  <!-- Outer 4-corner golden square brackets -->
+  <g fill="none" stroke="#F2B705" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M24 66 V24 H66" />
+    <path d="M190 24 H232 V66" />
+    <path d="M232 190 V232 H190" />
+    <path d="M66 232 H24 V190" />
+  </g>
+
+  <!-- SQL Database stack neatly beside H (aligned cleanly to y=192 baseline) -->
+  <g fill="#F2B705">
+    <ellipse cx="58" cy="147" rx="16" ry="5.5" />
+    <path d="M42 151.5 V160.2 A16 5.5 0 0 0 74 160.2 V151.5 A16 5.5 0 0 1 42 151.5 Z" />
+    <path d="M42 164.7 V173.4 A16 5.5 0 0 0 74 173.4 V164.7 A16 5.5 0 0 1 42 164.7 Z" />
+    <path d="M42 177.9 V186.5 A16 5.5 0 0 0 74 186.5 V177.9 A16 5.5 0 0 1 42 177.9 Z" />
+  </g>
+
+  <!-- Space Mono inspired geometric slab-mono H (both legs intact) -->
+  <g fill="#ECEFF4">
+    <!-- Left leg + slab serifs -->
+    <rect x="84" y="108" width="25" height="8" rx="1.5" />
+    <rect x="90.75" y="114" width="11.5" height="72" />
+    <rect x="84" y="184" width="25" height="8" rx="1.5" />
+    <!-- Right leg + slab serifs -->
+    <rect x="125" y="108" width="25" height="8" rx="1.5" />
+    <rect x="131.75" y="114" width="11.5" height="72" />
+    <rect x="125" y="184" width="25" height="8" rx="1.5" />
+    <!-- Clean crossbar -->
+    <rect x="99" y="145" width="36" height="10.5" />
+  </g>
+
+  <!-- Space Mono inspired geometric slab-mono T (signature hanging end serifs) -->
+  <g fill="#ECEFF4">
+    <rect x="158" y="108" width="56" height="10" rx="1.5" />
+    <rect x="158" y="114" width="8.5" height="14" rx="1.5" />
+    <rect x="205.5" y="114" width="8.5" height="14" rx="1.5" />
+    <rect x="180.25" y="115" width="11.5" height="71" />
+    <rect x="172" y="184" width="28" height="8" rx="1.5" />
+  </g>
+
+  <!-- Calm horizontal-eyed AI chatbot speech bubble centered directly above T -->
+  <g>
+    <rect x="161" y="58" width="50" height="30" rx="11" fill="#F2B705" />
+    <path d="M175 86 L175 96 L186 86 Z" fill="#F2B705" />
+    <rect x="171.5" y="70.8" width="10" height="4.4" rx="2.2" fill="#14181F" />
+    <rect x="190.5" y="70.8" width="10" height="4.4" rx="2.2" fill="#14181F" />
+  </g>
+</svg>

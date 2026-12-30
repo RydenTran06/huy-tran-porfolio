@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huy Tran | Data Science &amp; Data Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            flowDot: {
+              '0%': { transform: 'translateX(-8px)', opacity: '0' },
+              '50%': { opacity: '1' },
+              '100%': { transform: 'translateX(44px)', opacity: '0' },
+            }
+          },
+          animation: {
+            float: 'float 4s ease-in-out infinite',
+            flowDot: 'flowDot 2.2s linear infinite',
+            flowDotDelay: 'flowDot 2.2s linear 1.1s infinite',
+          }
+        },
+      },
+    };
+  </script>
+  <style>
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal .stagger {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible .stagger {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .reveal.visible .stagger:nth-child(1) { transition-delay: 80ms; }
+    .reveal.visible .stagger:nth-child(2) { transition-delay: 160ms; }
+    .reveal.visible .stagger:nth-child(3) { transition-delay: 240ms; }
+    .reveal.visible .stagger:nth-child(4) { transition-delay: 320ms; }
+
+    nav a.active-link {
+      color: #1D4ED8;
+      font-weight: 600;
+    }
+    .dark nav a.active-link {
+      color: #7AA2F7;
+    }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: scale(0.96) translateY(8px);
+      transition: transform 0.2s ease-out;
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] text-[#1F2937] dark:bg-[#1B2028] dark:text-[#D8DEE9] font-sans antialiased transition-colors duration-200">
+
+  <!-- Thin Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-0.5 bg-[#1D4ED8] dark:bg-[#7AA2F7] z-50 transition-all duration-100" style="width: 0%"></div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-[#F8F9FA]/95 dark:bg-[#1B2028]/90 backdrop-blur border-b border-[#E5E7EB] dark:border-[#2E3642]">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-semibold text-lg tracking-tight text-[#111827] dark:text-[#ECEFF4]">
+        Huy <span class="text-[#1D4ED8] dark:text-[#7AA2F7]">(Ryden)</span> Tran
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium text-[#4B5563] dark:text-[#A6B0C3]">
+        <a href="#projects" class="hidden sm:inline hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] transition">Projects</a>
+        <a href="#skills" class="hidden sm:inline hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] transition">Skills</a>
+        <a href="#education" class="hidden sm:inline hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] transition">Education</a>
+        <a href="#experience" class="hidden sm:inline hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] transition">Experience</a>
+        <a href="#contact" class="hidden md:inline hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] transition">Contact</a>
+
+        <button onclick="toggleTheme()" aria-label="Toggle dark mode"
+                class="w-9 h-9 rounded-lg border border-[#D1D5DB] dark:border-[#353F4E] bg-white dark:bg-[#242B35] text-[#374151] dark:text-[#ECEFF4] hover:border-[#1D4ED8] dark:hover:border-[#7AA2F7] flex items-center justify-center transition">
+          <i id="themeIcon" class="fa-regular fa-moon text-sm"></i>
+        </button>
+
+        <a href="resume.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-[#1D4ED8] dark:bg-[#7AA2F7] text-white dark:text-[#1B2028] font-semibold hover:bg-[#1E40AF] dark:hover:bg-[#93B4F9] transition shadow-sm text-xs sm:text-sm">
+          Resume
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-6">
+
+    <!-- 1. HERO / INTRO SECTION -->
+    <section class="reveal visible py-16 md:py-24 flex flex-col-reverse md:flex-row items-center justify-between gap-12 border-b border-[#E5E7EB] dark:border-[#2E3642]">
+      <div class="flex-1 space-y-5">
+        <p class="inline-block px-3.5 py-1.5 rounded-full bg-[#EFF6FF] dark:bg-[#242B35] text-[#1D4ED8] dark:text-[#93B4F9] font-medium text-xs tracking-wide border border-[#BFDBFE] dark:border-[#323C4A]">
+          Open to Internships: Data Science · Data Engineering · Data Analytics
+        </p>
+        <h1 class="text-4xl md:text-5xl font-bold text-[#111827] dark:text-[#ECEFF4] tracking-tight leading-tight">
+          Huy (Ryden) Tran
+        </h1>
+        <h2 class="text-xl text-[#374151] dark:text-[#B9C2D0] font-normal">
+          B.S. in Statistics &amp; Data Science Undergraduate at UTSA
+        </h2>
+        <p class="text-[#4B5563] dark:text-[#9AA5B6] max-w-xl leading-7 text-base">
+          Turning messy, raw data into reliable pipelines, predictive models, and clear business decisions.
+        </p>
+
+        <div class="pt-3 flex flex-wrap items-center gap-3">
+          <a href="resume.pdf" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1D4ED8] dark:bg-[#7AA2F7] text-white dark:text-[#1B2028] font-semibold text-sm hover:bg-[#1E40AF] dark:hover:bg-[#93B4F9] hover:-translate-y-0.5 transition shadow-sm">
+            <i class="fa-solid fa-file-arrow-down"></i> Download Resume (PDF)
+          </a>
+          <a href="https://linkedin.com/in/huy-tran-ryden" target="_blank" aria-label="LinkedIn"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-[#242B35] border border-[#D1D5DB] dark:border-[#353F4E] text-[#1F2937] dark:text-[#D8DEE9] font-medium text-sm hover:border-[#1D4ED8] dark:hover:border-[#7AA2F7] hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] hover:-translate-y-0.5 transition shadow-sm">
+            <i class="fa-brands fa-linkedin text-lg"></i> LinkedIn
+          </a>
+          <a href="https://github.com/RydenTran06" target="_blank" aria-label="GitHub"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-[#242B35] border border-[#D1D5DB] dark:border-[#353F4E] text-[#1F2937] dark:text-[#D8DEE9] font-medium text-sm hover:border-[#1D4ED8] dark:hover:border-[#7AA2F7] hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] hover:-translate-y-0.5 transition shadow-sm">
+            <i class="fa-brands fa-github text-lg"></i> GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Headshot Slot -->
+      <div class="w-48 h-48 md:w-56 md:h-56 shrink-0 rounded-2xl overflow-hidden border border-[#E5E7EB] dark:border-[#353F4E] bg-white dark:bg-[#242B35] flex flex-col items-center justify-center text-[#6B7280] dark:text-[#7E8A9E] shadow-sm">
+        <!-- Replace inner content with: <img src="your-photo.jpg" alt="Huy (Ryden) Tran" class="w-full h-full object-cover" /> -->
+        <i class="fa-regular fa-user text-5xl mb-2 text-[#1D4ED8] dark:text-[#7AA2F7] opacity-60"></i>
+        <span class="text-xs font-medium">Your Photo Here</span>
+      </div>
+    </section>
+
+    <!-- 2. FEATURED PROJECTS -->
+    <section id="projects" class="reveal py-16 md:py-20 border-b border-[#E5E7EB] dark:border-[#2E3642]">
+      <div class="mb-10">
+        <h2 class="text-2xl md:text-3xl font-bold text-[#111827] dark:text-[#ECEFF4] tracking-tight">Featured Projects</h2>
+        <p class="text-[#4B5563] dark:text-[#9AA5B6] mt-2 text-base">Click any card to open the full case study, data flow diagram, and technical breakdown.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div onclick="openModal('expected-impact')" class="stagger group cursor-pointer bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-[#93C5FD] dark:hover:border-[#7AA2F7] hover:-translate-y-1 transition duration-200">
+          <div>
+            <div class="h-32 mb-5 rounded-lg bg-[#EFF6FF] dark:bg-[#1B2028] border border-[#DBEAFE] dark:border-[#2E3642] flex items-center justify-center text-[#1D4ED8] dark:text-[#7AA2F7] group-hover:bg-[#DBEAFE] dark:group-hover:bg-[#1E2530] transition">
+              <i class="fa-solid fa-chart-line text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-[#111827] dark:text-[#ECEFF4] group-hover:text-[#1D4ED8] dark:group-hover:text-[#93B4F9] transition">
+              Expected Impact: Sports Analytics MVP
+            </h3>
+            <p class="text-[#4B5563] dark:text-[#9AA5B6] text-sm mt-2 leading-6">
+              End-to-end modeling pipeline quantifying player performance impact using historical match data.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Python</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">SQL</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">ML</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-5 border-t border-[#F3F4F6] dark:border-[#2E3642] flex items-center justify-between text-xs font-semibold">
+            <span class="text-[#1D4ED8] dark:text-[#7AA2F7] group-hover:underline">View Case Study →</span>
+            <a href="https://github.com/RydenTran06" target="_blank" onclick="event.stopPropagation()" class="text-[#6B7280] dark:text-[#9AA5B6] hover:text-[#111827] dark:hover:text-[#ECEFF4]">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div onclick="openModal('etl-pipeline')" class="stagger group cursor-pointer bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-[#93C5FD] dark:hover:border-[#7AA2F7] hover:-translate-y-1 transition duration-200">
+          <div>
+            <div class="h-32 mb-5 rounded-lg bg-[#F3F4F6] dark:bg-[#1B2028] border border-[#E5E7EB] dark:border-[#2E3642] flex items-center justify-center text-[#6B7280] dark:text-[#7E8A9E] group-hover:bg-[#EFF6FF] dark:group-hover:bg-[#1E2530] group-hover:text-[#1D4ED8] dark:group-hover:text-[#7AA2F7] transition">
+              <i class="fa-solid fa-database text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-[#111827] dark:text-[#ECEFF4] group-hover:text-[#1D4ED8] dark:group-hover:text-[#93B4F9] transition">
+              Automated ETL Pipeline [Placeholder]
+            </h3>
+            <p class="text-[#4B5563] dark:text-[#9AA5B6] text-sm mt-2 leading-6">
+              Automated daily ingestion from a public API to cloud storage with SQL transforms.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">SQL</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Cloud</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Automation</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-5 border-t border-[#F3F4F6] dark:border-[#2E3642] flex items-center justify-between text-xs font-semibold">
+            <span class="text-[#1D4ED8] dark:text-[#7AA2F7] group-hover:underline">View Case Study →</span>
+            <a href="https://github.com/RydenTran06" target="_blank" onclick="event.stopPropagation()" class="text-[#6B7280] dark:text-[#9AA5B6] hover:text-[#111827] dark:hover:text-[#ECEFF4]">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div onclick="openModal('analytics-dash')" class="stagger group cursor-pointer bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-[#93C5FD] dark:hover:border-[#7AA2F7] hover:-translate-y-1 transition duration-200">
+          <div>
+            <div class="h-32 mb-5 rounded-lg bg-[#F3F4F6] dark:bg-[#1B2028] border border-[#E5E7EB] dark:border-[#2E3642] flex items-center justify-center text-[#6B7280] dark:text-[#7E8A9E] group-hover:bg-[#EFF6FF] dark:group-hover:bg-[#1E2530] group-hover:text-[#1D4ED8] dark:group-hover:text-[#7AA2F7] transition">
+              <i class="fa-solid fa-chart-pie text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-[#111827] dark:text-[#ECEFF4] group-hover:text-[#1D4ED8] dark:group-hover:text-[#93B4F9] transition">
+              Interactive Analytics [Placeholder]
+            </h3>
+            <p class="text-[#4B5563] dark:text-[#9AA5B6] text-sm mt-2 leading-6">
+              Decision-ready dashboard translating exploratory statistical analysis into clear business metrics.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Python</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">R</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Visualization</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-5 border-t border-[#F3F4F6] dark:border-[#2E3642] flex items-center justify-between text-xs font-semibold">
+            <span class="text-[#1D4ED8] dark:text-[#7AA2F7] group-hover:underline">View Case Study →</span>
+            <a href="https://github.com/RydenTran06" target="_blank" onclick="event.stopPropagation()" class="text-[#6B7280] dark:text-[#9AA5B6] hover:text-[#111827] dark:hover:text-[#ECEFF4]">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL SKILLS -->
+    <section id="skills" class="reveal py-16 md:py-20 border-b border-[#E5E7EB] dark:border-[#2E3642]">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#111827] dark:text-[#ECEFF4] tracking-tight">Technical Skills</h2>
+          <p class="text-[#4B5563] dark:text-[#9AA5B6] mt-1.5 text-base">Tools and languages I work with.</p>
+        </div>
+
+        <div class="shrink-0 bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-2xl px-6 py-4 shadow-sm flex items-center gap-4">
+          <div class="animate-float w-11 h-11 rounded-xl bg-[#EFF6FF] dark:bg-[#1B2028] border border-[#BFDBFE] dark:border-[#353F4E] text-[#1D4ED8] dark:text-[#7AA2F7] flex items-center justify-center">
+            <i class="fa-solid fa-database text-lg"></i>
+          </div>
+          <div class="relative w-12 h-0.5 bg-[#DBEAFE] dark:bg-[#323C4A] overflow-hidden rounded-full">
+            <span class="animate-flowDot absolute -top-0.5 left-0 w-1.5 h-1.5 rounded-full bg-[#1D4ED8] dark:bg-[#7AA2F7]"></span>
+            <span class="animate-flowDotDelay absolute -top-0.5 left-0 w-1.5 h-1.5 rounded-full bg-[#60A5FA]"></span>
+          </div>
+          <div class="animate-float w-11 h-11 rounded-xl bg-[#EFF6FF] dark:bg-[#1B2028] border border-[#BFDBFE] dark:border-[#353F4E] text-[#1D4ED8] dark:text-[#7AA2F7] flex items-center justify-center" style="animation-delay: 0.6s;">
+            <i class="fa-solid fa-chart-line text-lg"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="stagger relative overflow-hidden group bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] border-t-4 border-t-[#1D4ED8] dark:border-t-[#7AA2F7] rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200">
+          <i class="fa-solid fa-code absolute -right-4 -bottom-4 text-7xl text-[#1D4ED8]/[0.05] dark:text-[#7AA2F7]/[0.07]"></i>
+          <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg bg-[#EFF6FF] dark:bg-[#1B2028] text-[#1D4ED8] dark:text-[#7AA2F7] flex items-center justify-center">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <h3 class="text-base font-semibold text-[#111827] dark:text-[#ECEFF4]">Languages &amp; Querying</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Python</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">SQL</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">R</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">C++</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">SAS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger relative overflow-hidden group bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] border-t-4 border-t-[#1D4ED8] dark:border-t-[#7AA2F7] rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200">
+          <i class="fa-solid fa-chart-pie absolute -right-4 -bottom-4 text-7xl text-[#1D4ED8]/[0.05] dark:text-[#7AA2F7]/[0.07]"></i>
+          <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg bg-[#EFF6FF] dark:bg-[#1B2028] text-[#1D4ED8] dark:text-[#7AA2F7] flex items-center justify-center">
+                <i class="fa-solid fa-chart-simple"></i>
+              </div>
+              <h3 class="text-base font-semibold text-[#111827] dark:text-[#ECEFF4]">Data &amp; Analytics</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Statistical Modeling</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Machine Learning</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Data Visualization</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Jupyter Notebook</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Linear Algebra</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger relative overflow-hidden group bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] border-t-4 border-t-[#1D4ED8] dark:border-t-[#7AA2F7] rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200">
+          <i class="fa-solid fa-server absolute -right-4 -bottom-4 text-7xl text-[#1D4ED8]/[0.05] dark:text-[#7AA2F7]/[0.07]"></i>
+          <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg bg-[#EFF6FF] dark:bg-[#1B2028] text-[#1D4ED8] dark:text-[#7AA2F7] flex items-center justify-center">
+                <i class="fa-solid fa-gears"></i>
+              </div>
+              <h3 class="text-base font-semibold text-[#111827] dark:text-[#ECEFF4]">Engineering &amp; Automation</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Git / GitHub</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Python Flask</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">HTML / CSS / JS</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">n8n</span>
+              <span class="px-3 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Zapier</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EDUCATION: HORIZONTAL HISTORY LINE -->
+    <section id="education" class="reveal py-16 md:py-20 border-b border-[#E5E7EB] dark:border-[#2E3642]">
+      <div class="mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-[#111827] dark:text-[#ECEFF4] tracking-tight">Education</h2>
+        <p class="text-[#4B5563] dark:text-[#9AA5B6] mt-1.5 text-base">Academic path from high school to graduation.</p>
+      </div>
+
+      <div class="relative">
+        <div class="hidden md:block absolute top-4 left-0 right-0 h-0.5 bg-[#BFDBFE] dark:bg-[#323C4A]"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 relative z-10">
+
+          <div class="stagger flex flex-col">
+            <div class="flex items-center gap-3 md:mb-6 mb-3">
+              <span class="w-8 h-8 rounded-full bg-white dark:bg-[#242B35] border-2 border-[#93C5FD] dark:border-[#60A5FA] flex items-center justify-center shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#60A5FA]"></span>
+              </span>
+              <span class="text-xs font-semibold text-[#4B5563] dark:text-[#B9C2D0] bg-white dark:bg-[#242B35] px-2.5 py-0.5 rounded-full border border-[#E5E7EB] dark:border-[#323C4A]">2020 – 2024</span>
+            </div>
+            <div class="bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-xl p-5 shadow-sm flex-1 hover:border-[#93C5FD] dark:hover:border-[#7AA2F7] transition">
+              <h3 class="text-base font-bold text-[#111827] dark:text-[#ECEFF4] leading-snug">Saint Lawrence Seminary High School</h3>
+              <p class="text-sm text-[#4B5563] dark:text-[#9AA5B6] mt-1">High School Diploma</p>
+              <p class="text-xs text-[#6B7280] dark:text-[#7E8A9E] mt-3">Honor Society · Boarding School</p>
+            </div>
+          </div>
+
+          <div class="stagger flex flex-col">
+            <div class="flex items-center gap-3 md:mb-6 mb-3">
+              <span class="w-8 h-8 rounded-full bg-white dark:bg-[#242B35] border-2 border-[#60A5FA] dark:border-[#7AA2F7] flex items-center justify-center shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB] dark:bg-[#7AA2F7]"></span>
+              </span>
+              <span class="text-xs font-semibold text-[#4B5563] dark:text-[#B9C2D0] bg-white dark:bg-[#242B35] px-2.5 py-0.5 rounded-full border border-[#E5E7EB] dark:border-[#323C4A]">2024 – 2026</span>
+            </div>
+            <div class="bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-xl p-5 shadow-sm flex-1 hover:border-[#93C5FD] dark:hover:border-[#7AA2F7] transition">
+              <h3 class="text-base font-bold text-[#111827] dark:text-[#ECEFF4] leading-snug">Portland Community College</h3>
+              <p class="text-sm text-[#4B5563] dark:text-[#9AA5B6] mt-1">Transfer Coursework</p>
+              <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-[#F3F4F6] dark:border-[#2E3642]">
+                <span class="px-2 py-0.5 text-[11px] rounded bg-[#F8F9FA] dark:bg-[#1B2028] text-[#4B5563] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">Calculus I &amp; II</span>
+                <span class="px-2 py-0.5 text-[11px] rounded bg-[#F8F9FA] dark:bg-[#1B2028] text-[#4B5563] dark:text-[#B9C2D0] border border-[#E5E7EB] dark:border-[#2E3642]">C++ (CS 160–161B)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stagger flex flex-col">
+            <div class="flex items-center gap-3 md:mb-6 mb-3">
+              <span class="w-8 h-8 rounded-full bg-[#1D4ED8] dark:bg-[#7AA2F7] border-2 border-[#BFDBFE] dark:border-[#353F4E] flex items-center justify-center shadow-sm ring-4 ring-[#EFF6FF] dark:ring-[#242B35]">
+                <span class="w-2.5 h-2.5 rounded-full bg-white dark:bg-[#1B2028]"></span>
+              </span>
+              <span class="text-xs font-semibold text-[#1D4ED8] dark:text-[#93B4F9] bg-[#EFF6FF] dark:bg-[#242B35] px-2.5 py-0.5 rounded-full border border-[#BFDBFE] dark:border-[#353F4E]">2026 – Exp. Summer 2028</span>
+            </div>
+            <div class="bg-white dark:bg-[#242B35] border-2 border-[#1D4ED8] dark:border-[#7AA2F7] rounded-xl p-5 shadow-sm flex-1">
+              <h3 class="text-base font-bold text-[#111827] dark:text-[#ECEFF4] leading-snug">UTSA &amp; Northwest Vista College</h3>
+              <p class="text-sm font-medium text-[#1D4ED8] dark:text-[#7AA2F7] mt-1">B.S. in Statistics &amp; Data Science</p>
+              <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-[#F3F4F6] dark:border-[#2E3642]">
+                <span class="px-2 py-0.5 text-[11px] rounded bg-[#EFF6FF] dark:bg-[#1B2028] text-[#1D4ED8] dark:text-[#93B4F9] border border-[#BFDBFE] dark:border-[#353F4E]">Statistical Modeling</span>
+                <span class="px-2 py-0.5 text-[11px] rounded bg-[#EFF6FF] dark:bg-[#1B2028] text-[#1D4ED8] dark:text-[#93B4F9] border border-[#BFDBFE] dark:border-[#353F4E]">Data Visualization</span>
+                <span class="px-2 py-0.5 text-[11px] rounded bg-[#EFF6FF] dark:bg-[#1B2028] text-[#1D4ED8] dark:text-[#93B4F9] border border-[#BFDBFE] dark:border-[#353F4E]">Linear Algebra</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE: SIDE-BY-SIDE CARDS -->
+    <section id="experience" class="reveal py-16 md:py-20 border-b border-[#E5E7EB] dark:border-[#2E3642]">
+      <div class="mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-[#111827] dark:text-[#ECEFF4] tracking-tight">Experience</h2>
+        <p class="text-[#4B5563] dark:text-[#9AA5B6] mt-1.5 text-base">Internships and campus leadership roles.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="stagger bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] border-t-4 border-t-[#1D4ED8] dark:border-t-[#7AA2F7] rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#1B2028] text-[#1D4ED8] dark:text-[#7AA2F7] text-xs font-semibold mb-2">Internship</span>
+                <h3 class="text-lg font-bold text-[#111827] dark:text-[#ECEFF4]">Software Engineering Intern</h3>
+                <p class="text-sm font-medium text-[#4B5563] dark:text-[#9AA5B6]">S3Corp</p>
+              </div>
+              <span class="text-xs font-medium text-[#6B7280] dark:text-[#7E8A9E] whitespace-nowrap">Jun – Aug 2023</span>
+            </div>
+            <ul class="mt-4 list-disc list-inside text-sm text-[#4B5563] dark:text-[#B9C2D0] leading-6 space-y-1.5">
+              <li>Built and tested web features on a 4-person team using Python Flask, HTML/CSS, JavaScript, and relational databases.</li>
+              <li>Managed code reviews and version control workflows using GitHub and VS Code.</li>
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-[#F3F4F6] dark:border-[#2E3642]">
+            <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0]">Python Flask</span>
+            <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0]">SQL / Databases</span>
+            <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0]">JavaScript</span>
+            <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0]">GitHub</span>
+          </div>
+        </div>
+
+        <div class="stagger bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] border-t-4 border-t-[#6B7280] dark:border-t-[#60A5FA] rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F3F4F6] dark:bg-[#1B2028] text-[#4B5563] dark:text-[#B9C2D0] text-xs font-semibold mb-2">Leadership</span>
+                <h3 class="text-lg font-bold text-[#111827] dark:text-[#ECEFF4]">Orientation Mentor</h3>
+                <p class="text-sm font-medium text-[#4B5563] dark:text-[#9AA5B6]">Portland Community College (OISS)</p>
+              </div>
+              <span class="text-xs font-medium text-[#6B7280] dark:text-[#7E8A9E] whitespace-nowrap">Aug 2023 – Jun 2024</span>
+            </div>
+            <ul class="mt-4 list-disc list-inside text-sm text-[#4B5563] dark:text-[#B9C2D0] leading-6 space-y-1.5">
+              <li>Supported ~50 incoming students per orientation week, translating campus systems into clear action steps.</li>
+              <li>Mentored 4 students directly each term to help with academic transitions and course planning.</li>
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-[#F3F4F6] dark:border-[#2E3642]">
+            <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0]">Leadership</span>
+            <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0]">Communication</span>
+            <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-[#F3F4F6] dark:bg-[#1B2028] text-[#374151] dark:text-[#B9C2D0]">Mentoring</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICATIONS -->
+    <section id="certifications" class="reveal py-16 md:py-20 border-b border-[#E5E7EB] dark:border-[#2E3642]">
+      <div class="mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-[#111827] dark:text-[#ECEFF4] tracking-tight">Certifications</h2>
+        <p class="text-[#4B5563] dark:text-[#9AA5B6] mt-1.5 text-base">Verified coursework in AI, data science, cybersecurity, and programming.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="stagger bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-xl p-5 shadow-sm hover:border-[#93C5FD] dark:hover:border-[#7AA2F7] hover:-translate-y-0.5 transition duration-200 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-white border border-[#E5E7EB] flex items-center justify-center p-2">
+              <svg viewBox="0 0 24 24" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-[#111827] dark:text-[#ECEFF4] leading-snug">Google AI Professional</h3>
+              <p class="text-xs text-[#6B7280] dark:text-[#9AA5B6] mt-0.5">Google · Dec 2026</p>
+            </div>
+          </div>
+          <div class="w-full aspect-[4/3] rounded-lg border-2 border-dashed border-[#D1D5DB] dark:border-[#3A4556] bg-[#F8F9FA] dark:bg-[#1B2028] overflow-hidden flex flex-col items-center justify-center text-[#9CA3AF]">
+            <i class="fa-regular fa-image text-xl mb-1"></i>
+            <span class="text-[11px] font-medium">Insert cert image</span>
+          </div>
+        </div>
+
+        <div class="stagger bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-xl p-5 shadow-sm hover:border-[#93C5FD] dark:hover:border-[#7AA2F7] hover:-translate-y-0.5 transition duration-200 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-white border border-[#E5E7EB] flex items-center justify-center p-1.5">
+              <svg viewBox="0 0 100 40" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="#0F62FE">
+                <rect x="0" y="2" width="20" height="3"/><rect x="0" y="7" width="20" height="3"/>
+                <rect x="5" y="12" width="10" height="3"/><rect x="5" y="17" width="10" height="3"/>
+                <rect x="5" y="22" width="10" height="3"/><rect x="5" y="27" width="10" height="3"/>
+                <rect x="0" y="32" width="20" height="3"/><rect x="0" y="37" width="20" height="3"/>
+                <rect x="26" y="2" width="24" height="3"/><rect x="26" y="7" width="26" height="3"/>
+                <rect x="30" y="12" width="8" height="3"/><rect x="44" y="12" width="9" height="3"/>
+                <rect x="30" y="17" width="21" height="3"/><rect x="30" y="22" width="22" height="3"/>
+                <rect x="30" y="27" width="8" height="3"/><rect x="45" y="27" width="8" height="3"/>
+                <rect x="26" y="32" width="26" height="3"/><rect x="26" y="37" width="24" height="3"/>
+                <rect x="59" y="2" width="12" height="3"/><rect x="86" y="2" width="12" height="3"/>
+                <rect x="59" y="7" width="14" height="3"/><rect x="84" y="7" width="14" height="3"/>
+                <rect x="62" y="12" width="13" height="3"/><rect x="82" y="12" width="13" height="3"/>
+                <rect x="62" y="17" width="15" height="3"/><rect x="80" y="17" width="15" height="3"/>
+                <rect x="62" y="22" width="33" height="3"/><rect x="62" y="27" width="10" height="3"/>
+                <rect x="74" y="27" width="9" height="3"/><rect x="85" y="27" width="10" height="3"/>
+                <rect x="59" y="32" width="13" height="3"/><rect x="75" y="32" width="7" height="3"/>
+                <rect x="85" y="32" width="13" height="3"/><rect x="59" y="37" width="13" height="3"/>
+                <rect x="76" y="37" width="5" height="3"/><rect x="85" y="37" width="13" height="3"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-[#111827] dark:text-[#ECEFF4] leading-snug">IBM Data Science</h3>
+              <p class="text-xs text-[#6B7280] dark:text-[#9AA5B6] mt-0.5">IBM Professional Cert</p>
+            </div>
+          </div>
+          <div class="w-full aspect-[4/3] rounded-lg border-2 border-dashed border-[#D1D5DB] dark:border-[#3A4556] bg-[#F8F9FA] dark:bg-[#1B2028] overflow-hidden flex flex-col items-center justify-center text-[#9CA3AF]">
+            <i class="fa-regular fa-image text-xl mb-1"></i>
+            <span class="text-[11px] font-medium">Insert cert image</span>
+          </div>
+        </div>
+
+        <div class="stagger bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-xl p-5 shadow-sm hover:border-[#93C5FD] dark:hover:border-[#7AA2F7] hover:-translate-y-0.5 transition duration-200 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-white border border-[#E5E7EB] flex items-center justify-center p-2">
+              <svg viewBox="0 0 24 24" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-[#111827] dark:text-[#ECEFF4] leading-snug">Google Cybersecurity</h3>
+              <p class="text-xs text-[#6B7280] dark:text-[#9AA5B6] mt-0.5">Google Professional Cert</p>
+            </div>
+          </div>
+          <div class="w-full aspect-[4/3] rounded-lg border-2 border-dashed border-[#D1D5DB] dark:border-[#3A4556] bg-[#F8F9FA] dark:bg-[#1B2028] overflow-hidden flex flex-col items-center justify-center text-[#9CA3AF]">
+            <i class="fa-regular fa-image text-xl mb-1"></i>
+            <span class="text-[11px] font-medium">Insert cert image</span>
+          </div>
+        </div>
+
+        <div class="stagger bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#323C4A] rounded-xl p-5 shadow-sm hover:border-[#93C5FD] dark:hover:border-[#7AA2F7] hover:-translate-y-0.5 transition duration-200 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 shrink-0 rounded-lg bg-[#00274C] border border-[#00274C] flex items-center justify-center p-1.5">
+              <svg viewBox="0 0 100 72" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="#FFCB05">
+                <path d="M0 0h28l22 31L72 0h28v18h-9v36h9v18H67V54h8V31L50 65 25 31v23h8v18H0V54h9V18H0V0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-[#111827] dark:text-[#ECEFF4] leading-snug">Python Programming</h3>
+              <p class="text-xs text-[#6B7280] dark:text-[#9AA5B6] mt-0.5">Univ. of Michigan</p>
+            </div>
+          </div>
+          <div class="w-full aspect-[4/3] rounded-lg border-2 border-dashed border-[#D1D5DB] dark:border-[#3A4556] bg-[#F8F9FA] dark:bg-[#1B2028] overflow-hidden flex flex-col items-center justify-center text-[#9CA3AF]">
+            <i class="fa-regular fa-image text-xl mb-1"></i>
+            <span class="text-[11px] font-medium">Insert cert image</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT CARD & FOOTER -->
+    <section id="contact" class="reveal py-16 md:py-20">
+      <div class="relative overflow-hidden bg-[#EFF6FF] dark:bg-[#242B35] border border-[#BFDBFE] dark:border-[#323C4A] rounded-2xl p-8 md:p-12 text-center shadow-sm">
+        <i class="fa-solid fa-paper-plane absolute -right-6 -bottom-6 text-9xl text-[#1D4ED8]/[0.06] dark:text-[#7AA2F7]/[0.06] pointer-events-none"></i>
+        <div class="relative z-10">
+          <h2 class="text-2xl md:text-3xl font-bold text-[#111827] dark:text-[#ECEFF4] tracking-tight">Let’s Connect</h2>
+          <p class="text-[#374151] dark:text-[#B9C2D0] text-base leading-7 max-w-xl mx-auto mt-3">
+            Open to internships in <strong>Data Science, Data Engineering, and Data Analytics</strong>. Email or LinkedIn is the fastest way to reach me.
+          </p>
+          <div class="pt-6 flex flex-wrap items-center justify-center gap-3">
+            <a href="mailto:Rydentran06@gmail.com?subject=Internship%20Opportunity%20-%20Data%20Science%20/%20Engineering"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1D4ED8] dark:bg-[#7AA2F7] text-white dark:text-[#1B2028] font-semibold text-sm hover:bg-[#1E40AF] dark:hover:bg-[#93B4F9] hover:-translate-y-0.5 transition shadow-sm">
+              <i class="fa-regular fa-envelope"></i> Email Me: Rydentran06@gmail.com
+            </a>
+            <button onclick="copyEmail()" title="Copy email address"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#1B2028] border border-[#D1D5DB] dark:border-[#353F4E] text-[#374151] dark:text-[#D8DEE9] font-medium text-sm hover:border-[#1D4ED8] dark:hover:border-[#7AA2F7] hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] transition shadow-sm">
+              <i class="fa-regular fa-copy"></i>
+              <span id="copyText">Copy</span>
+            </button>
+            <a href="https://linkedin.com/in/huy-tran-ryden" target="_blank"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-[#1B2028] border border-[#D1D5DB] dark:border-[#353F4E] text-[#1F2937] dark:text-[#D8DEE9] font-medium text-sm hover:border-[#1D4ED8] dark:hover:border-[#7AA2F7] hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] hover:-translate-y-0.5 transition shadow-sm">
+              <i class="fa-brands fa-linkedin text-lg"></i> LinkedIn
+            </a>
+            <a href="https://github.com/RydenTran06" target="_blank"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-[#1B2028] border border-[#D1D5DB] dark:border-[#353F4E] text-[#1F2937] dark:text-[#D8DEE9] font-medium text-sm hover:border-[#1D4ED8] dark:hover:border-[#7AA2F7] hover:text-[#1D4ED8] dark:hover:text-[#ECEFF4] hover:-translate-y-0.5 transition shadow-sm">
+              <i class="fa-brands fa-github text-lg"></i> GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="pt-8 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7280] dark:text-[#7E8A9E]">
+        <p>© 2026 Huy (Ryden) Tran · San Antonio, TX</p>
+        <a href="#top" class="hover:text-[#1D4ED8] dark:hover:text-[#7AA2F7] transition">Back to top ↑</a>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Floating One-Click Back to Top Button -->
+  <button id="backToTopBtn"
+          onclick="scrollToTop()"
+          aria-label="Back to top"
+          class="fixed bottom-6 right-6 z-40 opacity-0 pointer-events-none translate-y-3 transition-all duration-200 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1D4ED8] dark:bg-[#7AA2F7] text-white dark:text-[#1B2028] font-semibold text-xs shadow-lg hover:bg-[#1E40AF] dark:hover:bg-[#93B4F9] hover:-translate-y-0.5">
+    <i class="fa-solid fa-arrow-up"></i>
+    <span>Top</span>
+  </button>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 bg-[#111827]/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal()">
+    <div class="modal-panel bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#3A4556] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-6 shadow-xl" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-[#E5E7EB] dark:border-[#323C4A] pb-4">
+        <div>
+          <p id="modalRole" class="text-xs font-medium text-[#1D4ED8] dark:text-[#93B4F9] uppercase tracking-wider mb-1"></p>
+          <h3 id="modalTitle" class="text-2xl font-bold text-[#111827] dark:text-[#ECEFF4]"></h3>
+        </div>
+        <button onclick="closeModal()" class="text-[#6B7280] dark:text-[#9AA5B6] hover:text-[#111827] dark:hover:text-[#ECEFF4] text-2xl leading-none px-1">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-[#F8F9FA] dark:bg-[#1B2028] border border-[#E5E7EB] dark:border-[#2E3642] rounded-lg p-3.5">
+          <p class="text-xs font-semibold text-[#1D4ED8] dark:text-[#7AA2F7] mb-1">The Problem</p>
+          <p id="modalProblem" class="text-xs text-[#374151] dark:text-[#C4CCD9] leading-5"></p>
+        </div>
+        <div class="bg-[#F8F9FA] dark:bg-[#1B2028] border border-[#E5E7EB] dark:border-[#2E3642] rounded-lg p-3.5">
+          <p class="text-xs font-semibold text-[#1D4ED8] dark:text-[#7AA2F7] mb-1">My Solution</p>
+          <p id="modalSolution" class="text-xs text-[#374151] dark:text-[#C4CCD9] leading-5"></p>
+        </div>
+        <div class="bg-[#F8F9FA] dark:bg-[#1B2028] border border-[#E5E7EB] dark:border-[#2E3642] rounded-lg p-3.5">
+          <p class="text-xs font-semibold text-[#1D4ED8] dark:text-[#7AA2F7] mb-1">Impact / Outcome</p>
+          <p id="modalOutcome" class="text-xs text-[#374151] dark:text-[#C4CCD9] leading-5"></p>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-[#111827] dark:text-[#ECEFF4] mb-3">Architecture &amp; Data Flow</h4>
+        <div id="modalFlow" class="flex flex-wrap items-center gap-2 bg-[#F8F9FA] dark:bg-[#1B2028] border border-[#E5E7EB] dark:border-[#2E3642] rounded-lg p-4 text-xs text-[#1F2937] dark:text-[#D8DEE9]"></div>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-[#111827] dark:text-[#ECEFF4] mb-2">Key Technical Decisions</h4>
+        <ul id="modalBullets" class="list-disc list-inside space-y-1.5 text-sm text-[#4B5563] dark:text-[#B9C2D0] leading-6"></ul>
+      </div>
+      <div class="pt-4 border-t border-[#E5E7EB] dark:border-[#323C4A] flex items-center justify-between">
+        <a id="modalGithub" href="https://github.com/RydenTran06" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1D4ED8] dark:bg-[#7AA2F7] text-white dark:text-[#1B2028] font-semibold text-sm hover:bg-[#1E40AF] dark:hover:bg-[#93B4F9] transition">
+          <i class="fa-brands fa-github"></i> View Code on GitHub
+        </a>
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg text-[#4B5563] dark:text-[#9AA5B6] hover:text-[#111827] dark:hover:text-[#ECEFF4] text-sm font-medium transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const scrollProgress = document.getElementById('scrollProgress');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+
+    window.addEventListener('scroll', () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      scrollProgress.style.width = `${Math.min(scrolled, 100)}%`;
+
+      const showTop = window.scrollY > 500;
+      backToTopBtn.classList.toggle('opacity-0', !showTop);
+      backToTopBtn.classList.toggle('pointer-events-none', !showTop);
+      backToTopBtn.classList.toggle('translate-y-3', !showTop);
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('header nav a[href^="#"]');
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active-link', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(sec => navObserver.observe(sec));
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      html.classList.toggle('dark');
+      icon.className = html.classList.contains('dark') ? 'fa-regular fa-sun text-sm' : 'fa-regular fa-moon text-sm';
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('Rydentran06@gmail.com');
+      const text = document.getElementById('copyText');
+      text.textContent = 'Copied!';
+      setTimeout(() => { text.textContent = 'Copy'; }, 2000);
+    }
+
+    const projects = {
+      'expected-impact': {
+        role: 'Data Science & ML MVP · 2026',
+        title: 'Expected Impact: Sports Analytics MVP',
+        problem: 'Box-score stats miss off-ball and situational player value across matches.',
+        solution: 'Built a SQL + Python pipeline feeding historical match events into a predictive ML model.',
+        outcome: 'Produces ranked, interpretable player impact scores for decision-makers.',
+        flow: ['Match Event Data', 'SQL Cleaning & Schema', 'Python Feature Eng.', 'ML Model', 'Impact Rankings'],
+        bullets: [
+          'Structured relational tables in SQL to cleanly join play-by-play events with player metadata.',
+          'Engineered contextual features to separate team strength from individual contribution.',
+          'Focused on model interpretability so coaches and analysts can act on the metrics.'
+        ],
+        github: 'https://github.com/RydenTran06'
+      },
+      'etl-pipeline': {
+        role: 'Data Engineering Concept · Placeholder',
+        title: 'Automated ETL Pipeline',
+        problem: 'Manual CSV downloads and ad-hoc cleaning break easily and do not scale.',
+        solution: 'Automated daily API ingestion with SQL transformations into a structured warehouse.',
+        outcome: 'Reliable, zero-touch dataset always ready for BI dashboards or ML training.',
+        flow: ['Public REST API', 'Scheduled Trigger', 'Raw Storage', 'SQL / dbt Transform', 'Analytics Table'],
+        bullets: [
+          'Idempotent pipeline design so re-runs never create duplicate records.',
+          'Automated data quality checks for null keys, schema drift, and fresh timestamps.',
+          'Clear logging so pipeline failures are caught immediately.'
+        ],
+        github: 'https://github.com/RydenTran06'
+      },
+      'analytics-dash': {
+        role: 'Data Analytics Concept · Placeholder',
+        title: 'Interactive Analytics Dashboard',
+        problem: 'Raw spreadsheets hide trends and force stakeholders to dig for answers.',
+        solution: 'Cleaned dataset paired with interactive visuals and concise KPI callouts.',
+        outcome: 'Cuts reporting time and highlights actionable trends in under 30 seconds.',
+        flow: ['Raw Dataset', 'Exploratory Stats (R/Py)', 'KPI Definitions', 'Interactive Dashboard'],
+        bullets: [
+          'Selected KPIs tied directly to business decisions rather than vanity metrics.',
+          'Validated outliers and statistical significance before visualizing trends.',
+          'Designed with clear hierarchy so non-technical readers grasp takeaways fast.'
+        ],
+        github: 'https://github.com/RydenTran06'
+      }
+    };
+
+    function openModal(id) {
+      const p = projects[id];
+      document.getElementById('modalRole').textContent = p.role;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalProblem').textContent = p.problem;
+      document.getElementById('modalSolution').textContent = p.solution;
+      document.getElementById('modalOutcome').textContent = p.outcome;
+      document.getElementById('modalFlow').innerHTML = p.flow.map((s, i) =>
+        `<span class="px-2.5 py-1 rounded bg-white dark:bg-[#242B35] border border-[#E5E7EB] dark:border-[#353F4E] font-medium">${s}</span>` +
+        (i < p.flow.length - 1 ? `<i class="fa-solid fa-arrow-right text-[#1D4ED8] dark:text-[#7AA2F7] text-[10px]"></i>` : '')
+      ).join('');
+      document.getElementById('modalBullets').innerHTML = p.bullets.map(b => `<li>${b}</li>`).join('');
+      document.getElementById('modalGithub').href = p.github;
+      document.getElementById('projectModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

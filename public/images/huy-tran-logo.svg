@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="712" height="272" viewBox="0 0 356 136" role="img" aria-label="Huy Tran logo — transparent curly cloud outline enclosing a small golden SQL database beside Huy and a calm golden AI chatbot replacing a in Tran">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap');
+    </style>
+    <mask id="bot-eyes-mask">
+      <rect x="238" y="57" width="33" height="30" fill="white" />
+      <rect x="246" y="67.6" width="6.2" height="3.2" rx="1.6" fill="black" />
+      <rect x="256.8" y="67.6" width="6.2" height="3.2" rx="1.6" fill="black" />
+    </mask>
+  </defs>
+
+  <!-- Fully transparent curly cloud outline (top and bottom scalloped) -->
+  <path
+    d="M44 98
+       A29 29 0 0 1 52 42
+       A52 52 0 0 1 128 25
+       A76 76 0 0 1 228 25
+       A52 52 0 0 1 304 42
+       A29 29 0 0 1 312 98
+       A56 56 0 0 1 232 109
+       A82 82 0 0 1 124 109
+       A56 56 0 0 1 44 98
+       Z"
+    fill="none"
+    stroke="#F2B705"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+
+  <!-- Small SQL database icon beside "H" (half height of H: y=67.5..85) -->
+  <g fill="#F2B705">
+    <ellipse cx="61" cy="70.1" rx="8.5" ry="2.6" />
+    <path d="M52.5 72.4 V76.2 A8.5 2.6 0 0 0 69.5 76.2 V72.4 A8.5 2.6 0 0 1 52.5 72.4 Z" />
+    <path d="M52.5 78.5 V82.4 A8.5 2.6 0 0 0 69.5 82.4 V78.5 A8.5 2.6 0 0 1 52.5 78.5 Z" />
+  </g>
+
+  <!-- Space Mono bold "Huy" and "Tr" -->
+  <text
+    x="76"
+    y="85"
+    fill="#ECEFF4"
+    font-family="'Space Mono', ui-monospace, monospace"
+    font-size="48"
+    font-weight="700"
+  >Huy</text>
+  <text
+    x="179"
+    y="85"
+    fill="#ECEFF4"
+    font-family="'Space Mono', ui-monospace, monospace"
+    font-size="48"
+    font-weight="700"
+  >Tr</text>
+
+  <!-- Calm AI chatbot glyph replacing "a" in "Tran" (transparent eye cutouts) -->
+  <g fill="#F2B705" mask="url(#bot-eyes-mask)">
+    <rect x="240" y="59.5" width="29" height="19.5" rx="7.5" />
+    <path d="M247.5 77.5 L247.5 85 L255.5 77.5 Z" />
+  </g>
+
+  <!-- Space Mono bold "n" -->
+  <text
+    x="273"
+    y="85"
+    fill="#ECEFF4"
+    font-family="'Space Mono', ui-monospace, monospace"
+    font-size="48"
+    font-weight="700"
+  >n</text>
+</svg>
